@@ -1037,7 +1037,7 @@ m9: [
     {q:"7. Stress Management mein 'Eustress' kis type ke stress ko specify karta hai?",options:["Positive, motivating stress jo performance aur focus elevate kare","Negative destructive breakdown stress","Chronic illness causing stress","Deep depression state"],ansText:"Positive, motivating stress jo performance aur focus elevate kare",exp:"Eustress healthy challenge drive produce karta hai."},
     {q:"8. Negative chronic breakdown stress ko technical language mein kya bolte hain?",options:["Distress","Eustress","Hyperstress","Zero stress"],ansText:"Distress",exp:"Distress physical health aur mental productivity deteriorate kar deta hai."},
     {q:"9. Teamwork Strategy mein Tuckman's Model of Group Development ka correct sequence kya hai?",options:["Forming -> Storming -> Norming -> Performing -> Adjourning","Performing -> Forming -> Storming -> Norming","Storming -> Norming -> Forming -> Adjourning","Norming -> Forming -> Performing -> Storming"],ansText:"Forming -> Storming -> Norming -> Performing -> Adjourning",exp:"Tuckman model team dynamics evolution lifecycle illustrate karta hai."},
-      };
+      
     currentQuestions = rawQuestions.map(q => {
     let shuffledOpts = [...q.options].sort(() => Math.random() - 0.5);
     let correctText = q.ansText ? q.ansText : q.options[q.ans];
