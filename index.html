@@ -1037,23 +1037,7 @@ m9: [
     {q:"7. Stress Management mein 'Eustress' kis type ke stress ko specify karta hai?",options:["Positive, motivating stress jo performance aur focus elevate kare","Negative destructive breakdown stress","Chronic illness causing stress","Deep depression state"],ansText:"Positive, motivating stress jo performance aur focus elevate kare",exp:"Eustress healthy challenge drive produce karta hai."},
     {q:"8. Negative chronic breakdown stress ko technical language mein kya bolte hain?",options:["Distress","Eustress","Hyperstress","Zero stress"],ansText:"Distress",exp:"Distress physical health aur mental productivity deteriorate kar deta hai."},
     {q:"9. Teamwork Strategy mein Tuckman's Model of Group Development ka correct sequence kya hai?",options:["Forming -> Storming -> Norming -> Performing -> Adjourning","Performing -> Forming -> Storming -> Norming","Storming -> Norming -> Forming -> Adjourning","Norming -> Forming -> Performing -> Storming"],ansText:"Forming -> Storming -> Norming -> Performing -> Adjourning",exp:"Tuckman model team dynamics evolution lifecycle illustrate karta hai."},
-  C      if (unseenWithIndex.length === 0 && allModQuestions.length > 0) {
-            localStorage.removeItem(storageKey);
-            seenIndices = [];
-            unseenWithIndex = allModQuestions.map((item, idx) => ({ item, idx }));
-            alert("🎉 शानदार! आपने इस मॉड्यूल के सभी " + allModQuestions.length + " प्रश्न पूरे कर लिए हैं। अब रिवीजन के लिए सवाल दोहराए जाएंगे!");
-        }
-
-        // 4. बचे हुए नए सवालों को हल्का मिक्स करके अगले 20 सवाल चुनें
-        unseenWithIndex.sort(() => Math.random() - 0.5);
-        let selectedBatch = unseenWithIndex.slice(0, BATCH_SIZE);
-
-        // 5. इन 20 सवालों को 'Seen' में सेव कर लें ताकि अगली बार रिपीट न हों
-        let newSeen = [...seenIndices, ...selectedBatch.map(obj => obj.idx)];
-        localStorage.setItem(storageKey, JSON.stringify(newSeen));
-
-        rawQuestions = selectedBatch.map(obj => obj.item);
-    }
+      };
     currentQuestions = rawQuestions.map(q => {
     let shuffledOpts = [...q.options].sort(() => Math.random() - 0.5);
     let correctText = q.ansText ? q.ansText : q.options[q.ans];
