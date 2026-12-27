@@ -1230,6 +1230,8 @@ function startSelectedQuiz() {
     const mod = document.getElementById('module-select').value;
     document.getElementById('score-card').style.display = "none";
     document.getElementById('quiz-wrapper').style.display = "block";
+    if(document.getElementByid('unit-cheatsheet')){
+        document.getElementById('unit-cheatsheet').style.display= (mod==='m1')? 'block :'none':
     
     currentIndex = 0;
     userAnswers = {};
