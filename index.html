@@ -1049,38 +1049,36 @@ m9: [
         ansText: correctText,
         exp: q.exp
     };
-        
-    if(currentQuestions.length === 0) {
-        document.getElementById('quiz-container').innerHTML = "<p style='text-align:center;padding:20px;'>Content Updating...</p>";
-        return;
-    }
-
+        if (currentQuestions.length === 0) {
+    document.getElementById('quiz-container').innerHTML = "<p style='text-align:center;padding:20px;'>Content Updating...</p>";
+} else {
     document.getElementById('nav-buttons').style.display = "flex";
     renderQuestion();
 }
+
 function renderQuestion() {
     const container = document.getElementById('quiz-container');
     const qData = currentQuestions[currentIndex];
     const prefixes = ["A) ", "B) ", "C) ", "D) "];
-    
+
     document.getElementById('q-counter').innerText = `Question ${currentIndex + 1} of ${currentQuestions.length}`;
-    
+
     let optsHTML = "";
     qData.options.forEach((optText, oIdx) => {
         let extraClass = "";
         let isSelected = userAnswers[currentIndex] !== undefined;
-        
-        if(isSelected) {
-            if(oIdx === qData.ans) {
+
+        if (isSelected) {
+            if (oIdx === qData.ans) {
                 extraClass = "correct";
-            } else if(userAnswers[currentIndex] === oIdx) {
+            } else if (userAnswers[currentIndex] === oIdx) {
                 extraClass = "incorrect";
             }
         }
 
-        const safeOptText = encodeURIComponent(optText);
         optsHTML += `<button class="option-btn ${extraClass}" ${isSelected ? 'disabled' : ''} onclick="selectAnswer(${oIdx})">${prefixes[oIdx]}${escapeHtml(optText)}</button>`;
     });
+
     const isAnswered = userAnswers[currentIndex] !== undefined;
 
     container.innerHTML = `
@@ -1099,27 +1097,30 @@ function renderQuestion() {
 }
 
 function escapeHtml(str) {
-    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
 }
 
-function selectAnswer(selectedOptText) {
-    if(userAnswers[currentIndex] !== undefined) return;
-    userAnswers[currentIndex] = selectedOptText;
-    
-    // Play Sound on Selection
+function selectAnswer(selectedIdx) {
+    if (userAnswers[currentIndex] !== undefined) return;
+    userAnswers[currentIndex] = selectedIdx;
+
     const qData = currentQuestions[currentIndex];
-    if(selectedOptText === qData.ansText) {
+    if (selectedIdx === qData.ans) {
         playSound('correct');
     } else {
         playSound('incorrect');
     }
-    
+
     renderQuestion();
 }
 
 function nextQuestion() {
     playSound('click');
-    if(currentIndex < currentQuestions.length - 1) {
+    if (currentIndex < currentQuestions.length - 1) {
         currentIndex++;
         renderQuestion();
     } else {
@@ -1129,7 +1130,7 @@ function nextQuestion() {
 
 function prevQuestion() {
     playSound('click');
-    if(currentIndex > 0) {
+    if (currentIndex > 0) {
         currentIndex--;
         renderQuestion();
     }
@@ -1138,10 +1139,10 @@ function prevQuestion() {
 function finishQuiz() {
     document.getElementById('quiz-wrapper').style.display = "none";
     const scoreCard = document.getElementById('score-card');
-    
+
     let correctCount = 0;
     currentQuestions.forEach((q, idx) => {
-        if(userAnswers[idx] === q.ansText) correctCount++;
+        if (userAnswers[idx] === q.ans) correctCount++;
     });
 
     const total = currentQuestions.length;
@@ -1149,12 +1150,11 @@ function finishQuiz() {
 
     document.getElementById('score-percent').innerText = `${percent}%`;
     document.getElementById('score-details').innerText = `Aapne ${total} mein se ${correctCount} question sahi kiye!`;
-    
-    // Generate AI Diagnostic Insight Report
+
     let diagnosticHTML = `<strong>🤖 AI Diagnostic Insight:</strong><br>`;
-    if(percent >= 80) {
+    if (percent >= 80) {
         diagnosticHTML += `✨ Excellent mastery! Aapka conceptual clarity aur NIMI standards par command shandar hai. Revision karte rahein!`;
-    } else if(percent >= 50) {
+    } else if (percent >= 50) {
         diagnosticHTML += `⚡ Good performance! Lekin kuch definitions aur laws par aur dhyan dene ki zaroorat hai. Explanation box dobara check karein.`;
     } else {
         diagnosticHTML += `⚠️ Needs Improvement! Is module ko dobara revise karke concepts clear karne ki avashyakta hai.`;
@@ -1163,10 +1163,12 @@ function finishQuiz() {
 
     scoreCard.style.display = "block";
 
-    if(percent >= 75 && typeof confetti === 'function') {
+    if (percent >= 75 && typeof confetti === 'function') {
         confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
     }
-    // Timer aur Negative Marking Logic
+}
+
+// Timer aur Negative Marking Logic
 let timerInterval = null;
 let timeLeft = 30;
 let currentScore = 0;
@@ -1175,10 +1177,8 @@ function resetAndStartTimer() {
     clearInterval(timerInterval);
     timeLeft = 30;
     const timerElem = document.getElementById('timer-display');
-    if(timerElem) timerElem.innerText = timeLeft;
-    
-    timerInterval = setInterval(() => {
-        timeLeft--;
+    if (timerElem) timerElem.innerText = timeLeft;
+}
         if(timerElem) timerElem.innerText = timeLeft;
         if (timeLeft <= 0) {
             clearInterval(timerInterval);
