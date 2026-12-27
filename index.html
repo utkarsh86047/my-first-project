@@ -133,7 +133,17 @@ function playSound(type) {
         osc.start(); osc.stop(audioCtx.currentTime + 0.25);
     }
 }
-    const potDatabase = {
+    function unlockApp() {
+    const password = document.getElementById("pass-input").value;
+
+    if (password === "UTKARSH@2559") {
+        document.getElementById("lock-screen").style.display = "none";
+        document.getElementById("main-hub").style.display = "block";
+    } else {
+        document.getElementById("lock-msg").innerText = "Wrong Password!";
+    }
+}
+ const potDatabase = {
  m1: [
         {
             q: "Which primary objective led to the establishment of the first CTI at Koni Bilaspur in 1948?\n(1948 में कोनी बिलासपुर में प्रथम सीटीआई की स्थापना किस मुख्य उद्देश्य से की गई थी?)\n💡 देसी मतलब: 1948 में भारत का पहला ट्रेनिंग इंस्टीट्यूट क्यों खोला गया था?",
