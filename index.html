@@ -1042,63 +1042,6 @@ m9: [
     {q:"22. Workplace Diversity and Inclusion (D&I) policy ka outcome benefits kya hain?",options:["Diverse perspectives, innovation rise, equal opportunities aur rich work culture","Conflicts multiplication","Language barriers creation","Operational delay"],ansText:"Diverse perspectives, innovation rise, equal opportunities aur rich work culture",exp:"Inclusive culture cognitive diversity aur creative problem solving unlock karta hai."},
     {q:"23. Constructive Criticism receive karte waqt professional attitude kaisa hona chahiye?",options:["Open-minded, non-defensive, learning-oriented aur analytical","Defensive aur angry","Personal attack treat करना","Quitting job immediately"],ansText:"Open-minded, non-defensive, learning-oriented aur analytical",exp:"Non-defensive feedback processing professional maturity display karta hai."},
     {q:"24. Workplace Accountability का baseline meaning kya hota hai?",options:["Apne decisions, actions aur unke operational outcomes ki full responsibility own karna","Blame team members par shift karna","Excuses make karna","Errors conceal karna"],ansText:"Apne decisions, actions aur unke operational outcomes ki full responsibility own karna",exp:"Accountability ownership aur professional reliability seal karti hai."},
-    {q:"25. Personal Branding Professional Ecosystem mein kya establish karti hai?",options:["Market perception of your specific expertise, reliability, values aur unique trade authority","Kewal social media selfies","Branded clothes wearing","High price charging"],ansText:"Market perception of your specific expertise, reliability, values aur unique trade authority",exp:"Personal brand professional credibility aur unique skill domain carve out karta hai."},
-    {q:"26. Critical Thinking Skill problem analysis mein kaun se cognitive steps follow karti hai?",options:["Analyzing facts, questioning assumptions, evaluating evidence aur objective conclusions drawing","Blindly believing rumours","Fast emotional reaction","Copying others opinion"],ansText:"Analyzing facts, questioning assumptions, evaluating evidence aur objective conclusions drawing",exp:"Critical thinking objective analytical clarity ensure karti hai."},
-    {q:"27. Professional Grooming aur Dress Code Compliance workplace par kya project karte hain?",options:["Professionalism, discipline, safety adherence aur organization respect","High fashion show status","Personal wealth projection","No workplace impact"],ansText:"Professionalism, discipline, safety adherence aur organization respect",exp:"Proper grooming professional standards aur safety culture mirror karti hai."},
-    {q:"28. 'Burnout' Preventive Strategy Soft Skills perspective se kya recommend karti hai?",options:["Healthy work-life boundaries, mindfulness, delegation aur timely restorative rest","Working 20 hours daily","Ignoring health signals","Excessive caffeine intake"],ansText:"Healthy work-life boundaries, mindfulness, delegation aur timely restorative rest",exp:"Burnout prevention long-term mental resilience aur productivity preserve karti hai."},
-    {q:"29. Mentorship relationship mein Mentor ka core developmental contribution kya hai?",options:["Guiding, coaching, experience sharing aur mentee long-term career growth nurturance","Mentee se personal clerical work karwana","Strict financial management","Kewal marks assign karna"],ansText:"Guiding, coaching, experience sharing aur mentee long-term career growth nurturance",exp:"Mentorship professional wisdom aur capability transfer accelerate karti hai."},
-    {q:"30. CITS Certified Vocational Master Trainer ka ultimate Holistic Competency Profile kya hai?",options:["Technical Skill Mastery + Pedagogical Teaching Mastery + Professional Soft Skills Excellence","Kewal theory book memorization","Kewal attendance register maintenance","Kewal examination passing score"],ansText:"Technical Skill Mastery + Pedagogical Teaching Mastery + Professional Soft Skills Excellence",exp:"Triple-Triad (Skill + Pedagogy + Attitude) master vocational instructor identity complete karta hai."}
-  ]
-};
-
-
-let currentQuestions = [];
-let currentIndex = 0;
-let userAnswers = {};
-
-function unlockApp() {
-    const val = document.getElementById('pass-input').value.trim();
-    if(val === "UTKARSH@2559") {
-        sessionStorage.setItem("pot_auth", "true");
-        document.getElementById('lock-screen').style.display = "none";
-        document.getElementById('main-hub').style.display = "block";
-        startSelectedQuiz();
-    } else {
-        document.getElementById('lock-msg').innerText = "Incorrect Password!";
-    }
-}
-
-function lockApp() {
-    sessionStorage.removeItem("pot_auth");
-    location.reload();
-}
-
-window.addEventListener('DOMContentLoaded', () => {
-    if(sessionStorage.getItem("pot_auth") === "true") {
-        document.getElementById('lock-screen').style.display = "none";
-        document.getElementById('main-hub').style.display = "block";
-        startSelectedQuiz();
-    }
-});
-
-function startSelectedQuiz() {
-    const mod = document.getElementById('module-select').value;
-    document.getElementById('score-card').style.display = "none";
-    document.getElementById('quiz-wrapper').style.display = "block";
-   if (document.getElementById('unit-cheatsheet')) {
-        document.getElementById('unit-cheatsheet').style.display = (mod === 'm1') ? 'block' : 'none';
-    } 
-    currentIndex = 0;
-    userAnswers = {};
-let rawQuestions = [];
-    const BATCH_SIZE = 20; // एक बार में 20 सवाल आएंगे
-
-    if (mod === "master") {
-        Object.keys(potDatabase).forEach(k => rawQuestions.push(...potDatabase[k]));
-        rawQuestions = rawQuestions.sort(() => Math.random() - 0.5).slice(0, 50); // Master में 50 रैंडम सवाल
-    } else {
-        let allModQuestions = JSON.parse(JSON.stringify(potDatabase[mod] || []));
-        
         // 1. मोबाइल की मेमोरी से देखें कि इस मॉड्यूल के कौन-कौन से सवाल पहले आ चुके हैं (Index नंबर के आधार पर)
         let storageKey = "cits_seen_" + mod;
         let seenIndices = JSON.parse(localStorage.getItem(storageKey)) || [];
