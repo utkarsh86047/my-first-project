@@ -134,338 +134,140 @@ function playSound(type) {
     }
 }
     const potDatabase = {
-  m1: [
-    {
-      q: "1. 1948 me Central Training Institute for Craft Instructors ki sthapna sabse pehle kahan ki gayi thi?\n(In 1948, where was the Central Training Institute for Craft Instructors first established?)",
-      options: [
-        "A) Kolkata, West Bengal / कोलकाता, पश्चिम बंगाल",
-        "B) Koni Bilaspur, Madhya Pradesh / कोनी बिलासपुर, मध्य प्रदेश",
-        "C) Mumbai, Maharashtra / मुंबई, महाराष्ट्र",
-        "D) Kanpur, Uttar Pradesh / कानपुर, उत्तर प्रदेश"
-      ],
-      ans: 1,
-      exp: "PDF ke anusar, 1948 me CTI ki sthapna Koni Bilaspur (Madhya Pradesh) me ki gayi thi, jise baad me Kolkata sthanantarit kiya gaya."
-    },
-    {
-      q: "2. Vocational Training Scheme ke vikas me 1961 ka varsh kis mukhya event ke liye jana jata hai?\n(In the evolution of vocational training, what major event occurred in the year 1961?)",
-      options: [
-        "A) Evening Class for Industrial Workers / औद्योगिक श्रमिकों के लिए सायं कक्षाएं",
-        "B) Craftsman Training Scheme (CTS) / क्राफ्ट्समैन ट्रेनिंग स्कीम",
-        "C) Apprenticeship Act passed by Parliament / संसद द्वारा अप्रेंटिसशिप एक्ट पारित होना",
-        "D) Implementation of Apprenticeship Act / अप्रेंटिसशिप एक्ट का कार्यान्वयन"
-      ],
-      ans: 2,
-      exp: "1961 me Parliament dwara Apprenticeship Act pass kiya gaya tha, jabki iska implementation 1.1.1963 se hua."
-    },
-    {
-      q: "3. 'Education' shabd Latin bhasha ke 'Educatum' se bana hai, jisme 'E' aur 'Duco' ka kramashah sahi arth kya hai?\n(The word 'Education' is derived from Latin 'Educatum'. What are the exact meanings of 'E' and 'Duco'?)",
-      options: [
-        "A) E = Aage badhana, Duco = Andar se / E = आगे बढ़ाना, Duco = अंदर से",
-        "B) E = Andar se, Duco = Aage badhana / E = अंदर से, Duco = आगे बढ़ाना",
-        "C) E = Sikhan, Duco = Seekhna / E = सिखाना, Duco = सीखना",
-        "D) E = Gyan, Duco = Kaushal / E = ज्ञान, Duco = कौशल"
-      ],
-      ans: 1,
-      exp: "'Educatum' me 'E' ka arth 'Andar se' (From within) aur 'Duco' ka arth 'Aage badhana' (To lead out) hota hai."
-    },
-    {
-      q: "4. 'Swasth sharir mein swasth mastishk ka nirman karna hi shiksha hai' - Yeh paribhasha kisne di thi?\n('Education is the creation of a sound mind in a sound body' - Who gave this definition?)",
-      options: [
-        "A) Plato / प्लेटो",
-        "B) Trow / ट्रो",
-        "C) Aristotle / अरस्तू",
-        "D) Thorndike / थार्नडाइक"
-      ],
-      ans: 2,
-      exp: "Yeh prasiddha paribhasha Aristotle (अरस्तू) dwara di gayi thi."
-    },
-    {
-      q: "5. Niche diye gaye kathnon me se Formal Education (Aupcharik Shiksha) ki sahi visheshata chuniye:\n(Which of the following is a correct characteristic of Formal Education?)",
-      options: [
-        "A) Isme koi nishchit pathyakram aur samay nahi hota / इसमें कोई निश्चित पाठ्यक्रम और समय नहीं होता",
-        "B) Yeh samaj aur mata-pita dwara prapt hoti hai / यह समाज और माता-पिता द्वारा प्राप्त होती है",
-        "C) Yeh prasikshit adhyapakon dwara nishchit samay aur niyam se di jaati hai / यह प्रशिक्षित अध्यापकों द्वारा निश्चित समय और नियम से दी जाती है",
-        "D) Isme safalta ke baad koi praman-patra nahi milta / इसमें सफलता के बाद कोई प्रमाण-पत्र नहीं मिलता"
-      ],
-      ans: 2,
-      exp: "Formal education nishchit pathyakram, niyam, aur prasikshit adhyapakon dwara institutes me di jaati hai."
-    },
-    {
-      q: "6. Vocational Education ka mukhya uddeshya kya hai?\n(What is the primary objective of Vocational Education?)",
-      options: [
-        "A) Ucch shiksha ke liye neev taiyar karna / उच्च शिक्षा के लिए नींव तैयार करना",
-        "B) Manushya ka sarvangin vikas aur bhasha gyan dena / मनुष्य का सर्वांगीण विकास और भाषा ज्ञान देना",
-        "C) Vidyarthi ko rozi-roti ka sadhan aur hunar me dakshta pradan karna / विद्यार्थी को रोजी-रोटी का साधन और हुनर में दक्षता प्रदान करना",
-        "D) Keval shiddhantik gyan ka sanchay karna / केवल सैद्धांतिक ज्ञान का संचय करना"
-      ],
-      ans: 2,
-      exp: "Vocational education ka mukhya uddeshya vidyarthi ko rozi-roti ka sadhan pradan karna aur hunar me dakshta lana hai."
-    },
-    {
-      q: "7. Vocational Training ke 3 mool tatva (Elements) me se sahi set kaun sa hai?\n(Which is the correct set of the 3 main elements of Vocational Training?)",
-      options: [
-        "A) Accuracy, Time, Workmanship / शुद्धता, समय, कार्य-कुशलता",
-        "B) Knowledge, Skill, Attitude / जानकारी, कौशल, दृष्टिकोण",
-        "C) Teaching, Training, Learning / शिक्षण, प्रशिक्षण, अधिगम",
-        "D) Preparation, Presentation, Application / तैयारी, प्रस्तुतीकरण, अनुप्रयोग"
-      ],
-      ans: 1,
-      exp: "Vocational Training ke 3 mool tatva hain: Knowledge (जानकारी), Skill (कौशल), aur Attitude (दृष्टिकोण)."
-    },
-    {
-      q: "8. 'Skill' (Dakshta) ke mool mulyankan bindu (Elements of Skill) me kaun shamil nahi hai?\n(Which of the following is NOT an element of Skill evaluation?)",
-      options: [
-        "A) Accuracy (Shuddhta) / शुद्धता",
-        "B) Time (Samay) / समय",
-        "C) Workmanship (Karya-kushalata) / कार्य-कुशलता",
-        "D) Attitude (Drishtikon) / दृष्टिकोण"
-      ],
-      ans: 3,
-      exp: "Elements of Skill me Accuracy, Time, aur Workmanship aate hain. Attitude vocational training ka element hai."
-    },
-    {
-      q: "9. Visual Learner ke liye nimn me se kaun sa tarika sabse kam prabhavkari hoga?\n(Which method will be LEAST effective for a Visual Learner?)",
-      options: [
-        "A) Video aur Charts dekhna / वीडियो और चार्ट्स देखना",
-        "B) Flashcards ka upyog / फ्लैशकार्ड्स का उपयोग",
-        "C) Keval maukhik anudesh (Oral Instructions) sunna / केवल मौखिक अनुदेश सुनना",
-        "D) Cartoons dekhna / कार्टून देखना"
-      ],
-      ans: 2,
-      exp: "Visual learners dekhkar seekhte hain; unhe sirf maukhik anudeshon se seekhne me kathinai hoti hai."
-    },
-    {
-      q: "10. Vyakaran, niyam, shabd aur vakya jaise bhasha ke vistar par dhyan kendrit karke padhkar/likhkar seekhne wale learner ko kya kehte hain?\n(Learners who focus on grammar, rules, words, and sentences by reading and writing are called?)",
-      options: [
-        "A) Auditory Learners / ऑडिटरी लर्नर्स",
-        "B) Kinesthetic Learners / काइनेस्थेटिक लर्नर्स",
-        "C) Analytic Learners / एनालिटिक लर्नर्स",
-        "D) Visual Learners / विजुअल लर्नर्स"
-      ],
-      ans: 2,
-      exp: "Analytic learners padhkar aur likhkar seekhte hain aur vishay-vastu ke vistar par dhyan dete hain."
-    },
-    {
-      q: "11. Physical activities, model banakar ya karya ko baar-baar karke seekhne wale learner ko kya kehte hain?\n(Learners who learn through physical activities, making models, or practice are called?)",
-      options: [
-        "A) Visual Learners / विजुअल लर्नर्स",
-        "B) Kinesthetic Learners / काइनेस्थेटिक लर्नर्स",
-        "C) Auditory Learners / ऑडिटरी लर्नर्स",
-        "D) Analytic Learners / एनालिटिक लर्नर्स"
-      ],
-      ans: 1,
-      exp: "Kinesthetic learners sharirik gatividhiyon aur chhookar/karke seekhte hain."
-    },
-    {
-      q: "12. 'Teaching' aur 'Training' ke antar ke sandarbh me sahi kathan chuniye:\n(Select the correct statement regarding the difference between Teaching and Training:)",
-      options: [
-        "A) Teaching is practice-oriented; Training is theory-oriented / टीचिंग अभ्यास-आधारित है; ट्रेनिंग सिद्धांत-आधारित है",
-        "B) Teaching means 'to work'; Training means 'to know' / टीचिंग का अर्थ है 'काम करना'; ट्रेनिंग का अर्थ है 'जाना'",
-        "C) Teaching is theory-oriented ('to know'); Training is practice-oriented ('to work') / टीचिंग सिद्धांत-आधारित ('जानना') है; ट्रेनिंग अभ्यास-आधारित ('काम करना') है",
-        "D) Dono me koi antar nahi hai / दोनों में कोई अंतर नहीं है"
-      ],
-      ans: 2,
-      exp: "Teaching = Theory oriented (To know), Training = Practice/Skills oriented (To work)."
-    },
-    {
-      q: "13. Ek instructor kisi machine ke baahri purjon ko dikhakar andar ke purjon ki jaankari deta hai. Yeh kis shikshan siddhant (Principle of Instruction) ka udaharan hai?\n(An instructor shows outer parts of a machine to explain internal parts. This exemplifies which principle?)",
-      options: [
-        "A) From Easy to Difficult / सरल से कठिन की ओर",
-        "B) From Seen to Unseen / दृश्य से अदृश्य की ओर",
-        "C) From Psychological to Logical / मनोवैज्ञानिकता से तार्किकता की ओर",
-        "D) From Part to Whole / अंश से पूर्ण की ओर"
-      ],
-      ans: 1,
-      exp: "Jo cheez pehle dekhi hai (baahri purje) uske aadhar par na dekhi gayi cheez (andar ke purje) ko samjhana 'Seen to Unseen' hai."
-    },
-    {
-      q: "14. Pehle poori machine ko dikhana aur fir uske alag-alag purjon ke baare me batana kis sutra ke antargat aata hai?\n(Showing the whole machine first and then explaining its individual parts follows which rule?)",
-      options: [
-        "A) From Whole to Part / पूर्ण से अंश की ओर",
-        "B) From Particular to General / विशिष्ट से सामान्य की ओर",
-        "C) From Definite to Indefinite / निर्धारित से अनिर्धारित की ओर",
-        "D) From Concrete to Abstract / वास्तव से काल्पनिक की ओर"
-      ],
-      ans: 0,
-      exp: "Pehle poore karya/yantra ki jaankari dena aur fir uske angon (parts) ko samjhana 'Whole to Part' ka siddhant hai."
-    },
-    {
-      q: "15. Phase of Learning me 'Information ka dhruvikaran (polarization/filtering)' aur 'mastiṣk me sthirikaran' kis phase me hota hai?\n(In which Phase of Learning do information filtering and brain fixation occur?)",
-      options: [
-        "A) Acquisition Phase / अर्जन की अवस्था",
-        "B) Retention and Fixation Phase / ध्रुवीकरण तथा स्थायीकरण की अवस्था",
-        "C) Application Phase / अनुप्रयोग की अवस्था",
-        "D) Recall Phase / पुनः स्मरण की अवस्था"
-      ],
-      ans: 1,
-      exp: "Retention and Fixation Phase me avashyak baaton ko rakhkar anavashyak ko nikalna (dhruvikaran) aur abhyas se sthir karna hota hai."
-    },
-    {
-      q: "16. Lesson Plan ke pehle charan (Introduction/Preparation) me mukhya roop se kis Niyam (Law of Learning) ka upyog hota hai?\n(Which Law of Learning is primarily used in the first stage of a Lesson Plan?)",
-      options: [
-        "A) Law of Exercise / अभ्यास का नियम",
-        "B) Law of Readiness / तैयारी या तत्परता का नियम",
-        "C) Law of Recency / नयापन का नियम",
-        "D) Law of Singularity / एकांकी का नियम"
-      ],
-      ans: 1,
-      exp: "Law of Readiness (तत्परता का नियम) ka prayog trainees ko seekhne ke liye manasik roop se taiyar karne ke liye pehle charan me hota hai."
-    },
-    {
-      q: "17. 'Trainee ka mastishk ek samay me ek hi jaankari grahan kar sakta hai' - Yeh kaun sa niyam hai?\n('A trainee's mind can process only one piece of information at a time' - Which law is this?)",
-      options: [
-        "A) Law of Purpose / उद्देश्य का नियम",
-        "B) Law of Association / साहचर्य का नियम",
-        "C) Law of Singularity / एकांकी का नियम",
-        "D) Law of Impact / छाप का नियम"
-      ],
-      ans: 2,
-      exp: "Law of Singularity (एकांकी का नियम) kehta hai ki ek samay me ek hi kriya ya jaankari sahi se grahan hoti hai."
-    },
-    {
-      q: "18. Naye gyan ko purane pehle se seekhe hue gyan ke saath jodna kis niyam ke antargat aata hai?\n(Connecting new knowledge with previously learned knowledge belongs to which law?)",
-      options: [
-        "A) Law of Association / साहचर्य का नियम",
-        "B) Law of Recency / नयापन का नियम",
-        "C) Law of Exercise / अभ्यास का नियम",
-        "D) Law of Satisfaction / संतोष का नियम"
-      ],
-      ans: 0,
-      exp: "Law of Association (साहचर्य का नियम) purane gyan se sambandh jodkar naya gyan yaad rakhne me madad karta hai."
-    },
-    {
-      q: "19. Deliberate Learning (Prayas-purvak seekhna) ke doosre roop 'Trial and Error Learning' ko PDF me aur kis naam se jana gaya hai?\n(What other name is given to 'Trial and Error Learning' under Deliberate Learning in the PDF?)",
-      options: [
-        "A) Rote Learning / कण्ठस्थ करके सीखना",
-        "B) Mechanical Learning / क्रियात्मक या यांत्रिक ढंग से सीखना",
-        "C) Rational Learning / विचारयुक्त सीखना",
-        "D) Programmed Learning / योजनाबद्ध सीखना"
-      ],
-      ans: 1,
-      exp: "Mechanical Learning (क्रियात्मक/यांत्रिक सीखना) ko Trial & Error (भूल प्रयास से सीखना) bhi kehte hain."
-    },
-    {
-      q: "20. Nimn me se kis seekhne ke tarike me samay aur samagri (material) ka sabse adhik nuksan hota hai?\n(Which learning method involves maximum loss of time and material?)",
-      options: [
-        "A) Rational Learning / विचारयुक्त सीखना",
-        "B) Programmed Learning / योजनाबद्ध सीखना",
-        "C) Mechanical Learning (Trial & Error) / क्रियात्मक (यांत्रिक) सीखना",
-        "D) Incidental Learning / आकस्मिक सीखना"
-      ],
-      ans: 2,
-      exp: "Mechanical (Trial & Error) learning ki sabse badi hani yeh hai ki isme samay adhik lagta hai aur material ka nuksan hota hai."
-    },
-    {
-      q: "21. Sabse prabhavkari aur tark-poorn seekhne ka tarika kaun sa hai jisme learner sakriya (active) rehta hai?\n(Which is the most effective and logical method of learning where the learner remains active?)",
-      options: [
-        "A) Rote Learning / कण्ठस्थ करना",
-        "B) Incidental Learning / आकस्मिक सीखना",
-        "C) Rational Learning / विचारयुक्त सीखना",
-        "D) Passive Learning / निष्क्रिय सीखना"
-      ],
-      ans: 2,
-      exp: "Rational Learning me pehle vichar karke samjha jata hai, jisse learning sthayi rehti hai aur student active rehta hai."
-    },
-    {
-      q: "22. Instructional Method ke 4 Steps me sabse adhik dosh (errors) kis step me paaye jaate hain?\n(Out of the 4 steps of instruction, which step typically contains the maximum errors?)",
-      options: [
-        "A) Preparation / तैयारी",
-        "B) Presentation / प्रस्तुतीकरण",
-        "C) Application / अनुप्रयोग",
-        "D) Evaluation / मूल्यांकन"
-      ],
-      ans: 1,
-      exp: "Presentation (प्रस्तुतीकरण) sabse mahatvapoorna charan hai aur sabse adhik dosh isi step me paaye jaate hain."
-    },
-    {
-      q: "23. Class me poori tarah se bolkar notes likhana (Dictation) ek doshpoorn shikshan kyun mana gaya hai?\n(Why is dictating complete notes in class considered a defective teaching method?)",
-      options: [
-        "A) Ye time ki bachat karta hai / यह समय की बचत करता है",
-        "B) Isse concept ki clarity nahi hoti aur instructor-trainee ka sampark toot jaata hai / इससे अवधारणा स्पष्ट नहीं होती और शिक्षक-छात्र संपर्क टूट जाता है",
-        "C) Isse trainees ki gyandriyon ka upyog badhta hai / इससे ज्ञानेंद्रियों का उपयोग बढ़ता है",
-        "D) Isse students self-dependent bante hain / इससे छात्र आत्मनिर्भर बनते हैं"
-      ],
-      ans: 1,
-      exp: "Notes likhane se samjhane-samajhne ka prayas nahi hota, concept badhit hota hai aur instructor-trainee contact toot jaata hai."
-    },
-    {
-      q: "24. CITS/1942 ke niyam anusar ek Instructor banne ke liye sabse N न्यूनतम shaikshik yogyata (Minimum Educational Qualification) kya hai?\n(According to rules, what is the minimum educational qualification to become an instructor?)",
-      options: [
-        "A) 8th Standard / 8वीं कक्षा",
-        "B) 10th Standard School Certificate / 10वीं कक्षा का प्रमाण पत्र",
-        "C) Diploma in Engineering / डिप्लोमा इन इंजीनियरिंग",
-        "D) Degree in Technology / बी.टेक डिग्री"
-      ],
-      ans: 1,
-      exp: "PDF ke anusar 10th class ka school certificate instructor ke liye sabse minimum educational qualification hai."
-    },
-    {
-      q: "25. Ek prabhavshali instructor ko apne trade prashikshan ke ilawa kitne saal ka Karya-Anubhav (Work Experience) hona anivarya hai?\n(How many years of work experience is mandatory for a successful instructor?)",
-      options: [
-        "A) 6 Months / 6 महीने",
-        "B) 1 Year / 1 वर्ष",
-        "C) 2 to 3 Years / 2 से 3 वर्ष",
-        "D) 5 to 10 Years / 5 से 10 वर्ष"
-      ],
-      ans: 2,
-      exp: "Safal instructor banne ke liye minimum 2 se 3 saal ka karya-anubhav (work experience) anivarya mana gaya hai."
-    },
-    {
-      q: "26. Class me padhate samay Instructor ke vyaktitva (Personality) ke sandarbh me kaun sa wyavahar SHAHI hai?\n(Which behavior is CORRECT regarding an instructor's personality while teaching in class?)",
-      options: [
-        "A) Table par baith kar ya jeb me hath dal kar padhana / टेबल पर बैठकर या जेब में हाथ डालकर पढ़ाना",
-        "B) Dono pairo par seedhe khade hokar aatmavishvas ke sath bolna aur sabhi par nazar rakhna / दोनों पैरों पर सीधे खड़े होकर आत्मविश्वास के साथ बोलना और सभी पर नजर रखना",
-        "C) Ek hi jagah sthir hokar slow tone me bolna / एक ही जगह स्थिर होकर धीमी आवाज में बोलना",
-        "D) Trainee ka अपमान karna aur meja par hath thokna / छात्र का अपमान करना और मेज पर हाथ ठोकना"
-      ],
-      ans: 1,
-      exp: "Instructor ko dono pairo par seedhe khade hokar full confidence ke saath padhana chahiye aur poori class par eye contact rakhna chahiye."
-    },
-    {
-      q: "27. Instructor ki sabse prathmik aur adhik zimmedari (Primary Responsibility) kiske prati hoti hai?\n(Towards whom does an instructor have the maximum and most primary responsibility?)",
-      options: [
-        "A) Towards Administration / प्रशासन के प्रति",
-        "B) Towards Trainees / प्रशिक्षणार्थियों के प्रति",
-        "C) Towards Industry / उद्योग के प्रति",
-        "D) Towards Society / समाज के प्रति"
-      ],
-      ans: 1,
-      exp: "Instructor ki sabse adhik aur mukhya zimmedari Trainees (प्रशिक्षणार्थियों) ke prati hoti hai."
-    },
-    {
-      q: "28. Trainees ke progress-card aur attendance ka vivaran taiyar karke dena Instructor ki kiske prati zimmedari hai?\n(Preparing progress cards and attendance reports is an instructor's responsibility towards whom?)",
-      options: [
-        "A) Towards Trainees / छात्रों के प्रति",
-        "B) Towards Guardians / अभिभावकों के प्रति",
-        "C) Towards Administration / प्रशासन के प्रति",
-        "D) Towards Industry / उद्योग के प्रति"
-      ],
-      ans: 2,
-      exp: "Progress report aur attendance detail sanstha ke Administration (प्रशासन) ko dena administration ke prati zimmedari hai."
-    },
-    {
-      q: "29. Industrial sector ke vikas ke liye unki aavashyaktaon ke anusar skilled artisans taiyar karna kis zimmedari ke antargat aata hai?\n(Preparing skilled artisans tailored to industrial demands comes under responsibility towards?)",
-      options: [
-        "A) Responsibilities towards Industry / उद्योगों के प्रति जिम्मेदारियां",
-        "B) Responsibilities towards Society / समाज के प्रति जिम्मेदारियां",
-        "C) Responsibilities towards Himself / स्वयं के प्रति जिम्मेदारियां",
-        "D) Responsibilities towards Profession / व्यवसाय के प्रति जिम्मेदारियां"
-      ],
-      ans: 0,
-      exp: "Industry ki zaruraton ko dhyan me rakhkar nayi technology dwara training dena Industry ke prati zimmedari hai."
-    },
-    {
-      q: "30. Nimn me se kaun sa ashishth vyavahar (improper behavior) hai jo class control ko kharab karta hai?\n(Which of the following is considered improper behavior that ruins classroom control?)",
-      options: [
-        "A) Swar me uchit utar-chadhaw rakhna / स्वर में उचित उतार-चढ़ाव रखना",
-        "B) Meja par hath thokna aur jeb me hath dalkar ghoomna / मेज पर हाथ ठोकना और जेब में हाथ डालकर घूमना",
-        "C) Sabhi ke prati nyaypoorn vyavahar karna / सभी के प्रति न्यायपूर्ण व्यवहार करना",
-        "D) Trainees ke sath dhyan-poorn sampark banana / छात्रों के साथ ध्यानपूर्वक संपर्क बनाना"
-      ],
-      ans: 1,
-      exp: "Meja par hath thokna, jeb me hath dalkar ghoomna, aur trainee ka apman karna ashishth vyavahar ke antargat aata hai."
-    }
-  ],
+ m1: [
+        {
+            q: "Which primary objective led to the establishment of the first CTI at Koni Bilaspur in 1948?\n(1948 में कोनी बिलासपुर में प्रथम सीटीआई की स्थापना किस मुख्य उद्देश्य से की गई थी?)\n💡 देसी मतलब: 1948 में भारत का पहला ट्रेनिंग इंस्टीट्यूट क्यों खोला गया था?",
+            options: [
+                "Training fresh school pass-outs for factory jobs / नए छात्रों को फैक्ट्री के लिए तैयार करना",
+                "Training skilled craftsmen as qualified instructors / कुशल कारीगरों को योग्य अनुदेशक बनाना",
+                "Conducting national apprenticeship trade exams / राष्ट्रीय शिक्षुता परीक्षा आयोजित करना",
+                "Manufacturing war equipment for defense wings / रक्षा विभाग के लिए उपकरण निर्माण करना"
+            ],
+            ans: 1,
+            exp: "⚡ रट्टा ट्रिक: 1948 कोनी बिलासपुर (MP) का मुख्य लक्ष्य अनुभवी कारीगरों को पढ़ाने की कला सिखाकर 'प्रशिक्षित अनुदेशक' बनाना था (पेज 2)।"
+        },
+        {
+            q: "Which committee was formed in 1952 to evaluate the future scope of D.G.E.T. and training programmes?\n(1952 में D.G.E.T. और प्रशिक्षण कार्यक्रमों के भावी आकार का मूल्यांकन करने के लिए कौन-सी समिति गठित की गई थी?)\n💡 देसी मतलब: 1952 में ट्रेनिंग सिस्टम को सुधारने के लिए सरकार ने कौन-सी कमेटी बनाई थी?",
+            options: [
+                "Kothari Education Reform Committee / कोठारी शिक्षा सुधार समिति",
+                "Shiva Rao Training & Employment Committee / शिव राव प्रशिक्षण व रोजगार समिति",
+                "Mudaliar Secondary Education Commission / मुदालियर माध्यमिक शिक्षा आयोग",
+                "Verma Technical Skill Advisory Board / वर्मा तकनीकी कौशल सलाहकार बोर्ड"
+            ],
+            ans: 1,
+            exp: "⚡ रट्टा ट्रिक: 1952 = प्रशिक्षण तथा रोजगार (शिव राज / Shiva Rao) समिति (किताब पेज 2)।"
+        },
+        {
+            q: "How does 'Teaching' fundamentally differ from 'Training' in vocational pedagogy?\n(व्यावसायिक शिक्षाशास्त्र में 'शिक्षण' मूल रूप से 'प्रशिक्षण' से किस प्रकार भिन्न है?)\n💡 देसी मतलब: Teaching और Training के बीच सबसे सटीक तकनीकी अंतर क्या है?",
+            options: [
+                "Teaching means to work; Training means to know / शिक्षण का अर्थ कार्य करना; प्रशिक्षण का अर्थ जानना",
+                "Teaching means to know; Training means to work / शिक्षण का अर्थ जानना; प्रशिक्षण का अर्थ कार्य करना",
+                "Teaching is workshop-based; Training is theory-based / शिक्षण कार्यशाला आधारित; प्रशिक्षण सिद्धांत आधारित",
+                "Teaching builds habits; Training builds memory / शिक्षण आदत बनाता है; प्रशिक्षण स्मृति बनाता है"
+            ],
+            ans: 1,
+            exp: "⚡ रट्टा ट्रिक: Teaching = Theory-oriented (To Know) | Training = Practice-oriented (To Work) (पेज 8)।"
+        },
+        {
+            q: "Successful teaching is never accidental because it is systematically structured as:\n(सफल शिक्षण कभी आकस्मिक नहीं होता क्योंकि यह व्यवस्थित रूप से होता है:)\n💡 देसी मतलब: सफल शिक्षण (Successful Teaching) की वास्तविक प्रकृति क्या है?",
+            options: [
+                "An inherited artistic talent / एक जन्मजात कलात्मक प्रतिभा",
+                "An experimental laboratory science / एक प्रयोगात्मक प्रयोगशाला विज्ञान",
+                "An art as well as a science / एक कला और विज्ञान दोनों",
+                "A repetitive mechanical drill / एक दोहराव वाला यांत्रिक अभ्यास"
+            ],
+            ans: 2,
+            exp: "⚡ रट्टा ट्रिक: DGT CBT (Q.ID 2680) — Teaching में व्यवहार की कला (Art) और मनोविज्ञान के नियम (Science) दोनों लगते हैं।"
+        },
+        {
+            q: "Complete the standard pedagogical equation: Education includes teaching, learning and _______.\n(मानक शैक्षणिक समीकरण पूरा करें: शिक्षा में शिक्षण, अधिगम और _______ शामिल हैं।)\n💡 देसी मतलब: शिक्षा की प्रक्रिया किन तीन स्तंभों पर टिकी होती है?",
+            options: [
+                "Demonstrating / प्रदर्शन करना",
+                "Evaluating / मूल्यांकन करना",
+                "Supervising / पर्यवेक्षण करना",
+                "Memorizing / कंठस्थ करना"
+            ],
+            ans: 1,
+            exp: "⚡ रट्टा ट्रिक: DGT CBT (Q.ID 2681) — Education = Teaching + Learning + Evaluating।"
+        },
+        {
+            q: "Which feature strictly distinguishes 'Formal Education' from 'Informal Education'?\n(कौन-सी विशेषता 'औपचारिक शिक्षा' को 'अनौपचारिक शिक्षा' से स्पष्ट रूप से अलग करती है?)\n💡 देसी मतलब: इन दोनों शिक्षा प्रणालियों में सबसे मुख्य अंतर क्या है?",
+            options: [
+                "Acquired through family and social interaction / परिवार व सामाजिक संपर्क से अर्जित होना",
+                "Fixed syllabus, trained teachers, and certification / निश्चित पाठ्यक्रम, प्रशिक्षित शिक्षक व प्रमाण-पत्र",
+                "Learning through personal life experiences / व्यक्तिगत जीवन के अनुभवों से सीखना",
+                "Absence of structured rules and time limits / संरचित नियमों और समय सीमा का अभाव"
+            ],
+            ans: 1,
+            exp: "⚡ रट्टा ट्रिक: Formal Education में निश्चित पाठ्यक्रम (Syllabus), समय, प्रशिक्षित शिक्षक और अंत में सर्टिफिकेट मिलता है (पेज 4)।"
+        },
+        {
+            q: "Which triad correctly represents the three fundamental elements of Vocational Training?\n(कौन-सा समूह व्यावसायिक प्रशिक्षण के तीन मूल तत्वों का सही प्रतिनिधित्व करता है?)\n💡 देसी मतलब: किसी भी ट्रेनिंग के तीन आधारभूत तत्व कौन-से हैं?",
+            options: [
+                "Accuracy, Speed, Workmanship / शुद्धता, गति, कार्य-कुशलता",
+                "Knowledge, Skill, Attitude / जानकारी, कौशल, दृष्टिकोण",
+                "Planning, Execution, Testing / नियोजन, निष्पादन, परीक्षण",
+                "Observation, Imitation, Practice / अवलोकन, अनुकरण, अभ्यास"
+            ],
+            ans: 1,
+            exp: "⚡ रट्टा ट्रिक: प्रशिक्षण के 3 मूल तत्व = KSA (Knowledge, Skill, Attitude)। जबकि Accuracy, Time, Workmanship 'Skill' के तत्व हैं (पेज 5–6)।"
+        },
+        {
+            q: "Which parameter is NOT used as a standard criterion for evaluating 'Skill'?\n('दक्षता (Skill)' का मूल्यांकन करने के लिए किस पैमाने का उपयोग नहीं किया जाता है?)\n💡 देसी मतलब: कारीगर की दक्षता नापने के 3 मानकों में से कौन-सा विकल्प बाहर है?",
+            options: [
+                "Dimensional Accuracy / माप के अनुसार शुद्धता",
+                "Time Utilization / निर्धारित समय का सदुपयोग",
+                "Quality Workmanship / उपकरणों के साथ कार्य-कुशलता",
+                "Theoretical Recall / सैद्धांतिक तथ्यों का स्मरण"
+            ],
+            ans: 3,
+            exp: "⚡ रट्टा ट्रिक: Skill के 3 मूल्यांकन बिंदु = Accuracy (शुद्धता), Time (समय), Workmanship (कार्य-कुशलता) (पेज 6)।"
+        },
+        {
+            q: "Trainees who grasp concepts best through grammar rules, structured text, and writing belong to:\n(वे प्रशिक्षार्थी जो व्याकरण के नियमों, संरचित पाठ और लेखन से सबसे अच्छा सीखते हैं, कहलाते हैं:)\n💡 देसी मतलब: पढ़कर और लिखकर गहराई से सीखने वाले छात्र किस श्रेणी में आते हैं?",
+            options: [
+                "Visual Learners / दृश्य शिक्षार्थी",
+                "Auditory Learners / श्रव्य शिक्षार्थी",
+                "Analytic Learners / विश्लेषणात्मक शिक्षार्थी",
+                "Kinesthetic Learners / काइनेस्थेटिक शिक्षार्थी"
+            ],
+            ans: 2,
+            exp: "⚡ रट्टा ट्रिक: किताब के पेज 7 के अनुसार — पढ़कर व लिखकर (शब्द, वाक्य, व्याकरण) सीखने वाले = Analytic Learners।"
+        },
+        {
+            q: "Which learner category requires physical manipulation, touching, and hands-on practice to learn?\n(किस श्रेणी के शिक्षार्थियों को सीखने के लिए शारीरिक गतिविधि, स्पर्श और प्रत्यक्ष अभ्यास की आवश्यकता होती है?)\n💡 देसी मतलब: खुद करके (Learning by Doing) सीखने वाले छात्र कौन-से हैं?",
+            options: [
+                "Kinesthetic Learners / काइनेस्थेटिक शिक्षार्थी",
+                "Analytic Learners / विश्लेषणात्मक शिक्षार्थी",
+                "Auditory Learners / श्रव्य शिक्षार्थी",
+                "Visual Learners / दृश्य शिक्षार्थी"
+            ],
+            ans: 0,
+            exp: "⚡ रट्टा ट्रिक: शारीरिक गतिविधि, खेलना, मॉडल बनाना व अभ्यास करना = Kinesthetic Learners (पेज 7)।"
+        },
+        {
+            q: "Which Principle of Instruction is applied when an instructor links a new lesson to trainees' past knowledge?\n(जब अनुदेशक नए पाठ को प्रशिक्षार्थियों के पूर्व ज्ञान से जोड़ता है, तो शिक्षण का कौन-सा सिद्धांत लागू होता है?)\n💡 देसी मतलब: पुरानी जानकारी के सहारे नया विषय पढ़ाना कौन-सा सूत्र है?",
+            options: [
+                "From concrete to abstract / मूर्त से अमूर्त की ओर",
+                "From known to unknown / ज्ञात से अज्ञात की ओर",
+                "From whole to part / पूर्ण से अंश की ओर",
+                "From definite to indefinite / निर्धारित से अनिर्धारित की ओर"
+            ],
+            ans: 1,
+            exp: "⚡ रट्टा ट्रिक: पूर्व ज्ञान (Known) से नए ज्ञान (Unknown) की ओर बढ़ना = From Known to Unknown (पेज 8)।"
+        },
+        {
+            q: "Demonstrating a complete lathe machine first before explaining its carriage and tailstock follows:\n(कैरिज और टेलस्टॉक समझाने से पहले पूरी लेथ मशीन को दिखाना किस सिद्धांत का अनुसरण करता है?)\n💡 देसी मतलब: पहले पूरी वस्तु दिखाकर फिर उसके पुर्जे समझाना कौन-सा सिद्धांत है?",
+            options: [
+                "From whole to part / पूर्ण से अंश की ओर",
+                "From general to particular / सामान्य से विशिष्ट की ओर",
+                "From observation to reasoning / निरीक्षण से तर्क की ओर",
+                "From psychological to logical / मनोवैज्ञानिकता से तार्किकता की ओर"
+            ],
+            ans: 0,
+            exp: "⚡ रट्टा ट्रिक: संपूर्ण मशीन (Whole) → अलग-अलग पुर्जे (Part) = Whole to Part (पेज 9)।"
+        },
+        {
   m2: [
     {
       q: "1. Jean-Jacques Rousseau ke anusar kis aayu ke baad tark-shakti (Reasoning power) ka vikas shuru hota hai?\n(According to Rousseau, after what age does the development of reasoning power begin?)",
