@@ -1233,13 +1233,41 @@ function startSelectedQuiz() {
     
     currentIndex = 0;
     userAnswers = {};
+let rawQuestions = [];
+    const BATCH_SIZE = 20; // एक बार में 20 सवाल आएंगे
 
-    let rawQuestions = [];
-    if(mod === "master") {
+    if (mod === "master") {
         Object.keys(potDatabase).forEach(k => rawQuestions.push(...potDatabase[k]));
-        rawQuestions = rawQuestions.sort(() => Math.random() - 0.5);
+        rawQuestions = rawQuestions.sort(() => Math.random() - 0.5).slice(0, 50); // Master में 50 रैंडम सवाल
     } else {
-        rawQuestions = JSON.parse(JSON.stringify(potDatabase[mod] || []));
+        let allModQuestions = JSON.parse(JSON.stringify(potDatabase[mod] || []));
+        
+        // 1. मोबाइल की मेमोरी से देखें कि इस मॉड्यूल के कौन-कौन से सवाल पहले आ चुके हैं (Index नंबर के आधार पर)
+        let storageKey = "cits_seen_" + mod;
+        let seenIndices = JSON.parse(localStorage.getItem(storageKey)) || [];
+
+        // 2. सिर्फ वही सवाल छांटें जो अभी तक नहीं आए हैं (Unseen)
+        let unseenWithIndex = allModQuestions
+            .map((item, idx) => ({ item, idx }))
+            .filter(obj => !seenIndices.includes(obj.idx));
+
+        // 3. अगर इस मॉड्यूल के सारे सवाल (100%) क्लियर हो चुके हैं, तो रिवीजन के लिए रिपीट शुरू करें
+        if (unseenWithIndex.length === 0 && allModQuestions.length > 0) {
+            localStorage.removeItem(storageKey);
+            seenIndices = [];
+            unseenWithIndex = allModQuestions.map((item, idx) => ({ item, idx }));
+            alert("🎉 शानदार! आपने इस मॉड्यूल के सभी " + allModQuestions.length + " प्रश्न पूरे कर लिए हैं। अब रिवीजन के लिए सवाल दोहराए जाएंगे!");
+        }
+
+        // 4. बचे हुए नए सवालों को हल्का मिक्स करके अगले 20 सवाल चुनें
+        unseenWithIndex.sort(() => Math.random() - 0.5);
+        let selectedBatch = unseenWithIndex.slice(0, BATCH_SIZE);
+
+        // 5. इन 20 सवालों को 'Seen' में सेव कर लें ताकि अगली बार रिपीट न हों
+        let newSeen = [...seenIndices, ...selectedBatch.map(obj => obj.idx)];
+        localStorage.setItem(storageKey, JSON.stringify(newSeen));
+
+        rawQuestions = selectedBatch.map(obj => obj.item);
     }
     currentQuestions = rawQuestions.map(q => {
     let shuffledOpts = [...q.options].sort(() => Math.random() - 0.5);
